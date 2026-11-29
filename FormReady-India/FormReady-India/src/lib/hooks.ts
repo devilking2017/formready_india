@@ -14,17 +14,3 @@ export function useObjectUrl(blob: Blob | null | undefined): string | null {
   }, [blob]);
   return url;
 }
-
-/** True when the screen is at least `min` px wide. */
-export function useMinWidth(min: number): boolean {
-  const query = `(min-width: ${min}px)`;
-  const [match, setMatch] = useState<boolean>(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const on = () => setMatch(mq.matches);
-    on();
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, [query]);
-  return match;
-}

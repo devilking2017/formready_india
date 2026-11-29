@@ -208,9 +208,3 @@ input[type='range'] { width: 100%; min-height: 40px; accent-color: var(--blue); 
 }
 .sponsored { display: flex; flex-direction: column; gap: 2px; margin: 18px 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; background: #fbfdff; }
 .sponsored a { font-weight: 600; word-break: break-word; }
-
-/* Google AdSense units: keep clear of tool buttons, hide when unfilled */
-.g-ad { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin: 32px 0; min-height: 0; }
-.g-ad .ad-label { text-align: center; }
-.g-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
-.rail .g-ad { margin: 0; }
