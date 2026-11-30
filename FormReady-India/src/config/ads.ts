@@ -33,7 +33,7 @@
  */
 
 /** Master switch. Set to false to turn every ad off at once. */
-export const ADS_ENABLED = true;
+export const ADS_ENABLED = false;
 
 // ───────────────────────── 1) Banner & native units ─────────────────────────
 
