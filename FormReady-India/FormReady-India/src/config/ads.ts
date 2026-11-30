@@ -32,8 +32,12 @@
  * Adsterra approval and earnings are decided by Adsterra, not by this project.
  */
 
-/** Master switch. Set to false to turn every ad off at once. */
-export const ADS_ENABLED = true;
+/**
+ * ADSTERRA master switch. Currently OFF so Google AdSense is the only ad network
+ * (better for AdSense approval). All your Adsterra codes below are kept; set to true
+ * to bring Adsterra back.
+ */
+export const ADS_ENABLED = false;
 
 // ───────────────────────── 1) Banner & native units ─────────────────────────
 
@@ -195,4 +199,47 @@ export const smartlink = {
   /** Link text shown to visitors (clearly labelled Sponsored). */
   textEn: 'Sponsored: see a recommended offer',
   textHi: 'प्रायोजित: एक सुझाया गया ऑफ़र देखें',
+};
+
+// ───────────────────────── GOOGLE ADSENSE ─────────────────────────
+// The AdSense script + meta tag are already in index.html and ads.txt is in public/.
+// To show manual ad units: in AdSense create "Display ads" units (responsive) and paste
+// each unit's numeric slot ID (data-ad-slot="1234567890") below. Empty = not shown.
+// You MAY paste the same slot ID in several places, or create 3-4 different units.
+// For an "In-article" unit set format: 'fluid' and layout: 'in-article'.
+
+export const ADSENSE_ENABLED = true;
+export const ADSENSE_CLIENT = 'ca-pub-6229580249585372';
+
+export type GoogleSlotId =
+  | 'homeTop'
+  | 'homeMiddle'
+  | 'homeBottom'
+  | 'toolBelow'
+  | 'toolContent'
+  | 'toolBottom'
+  | 'guideMiddle'
+  | 'guideBottom'
+  | 'sideRail';
+
+export interface GoogleSlot {
+  /** AdSense ad unit slot ID (digits only). Empty = off. */
+  slot: string;
+  format?: 'auto' | 'fluid' | 'rectangle' | 'vertical' | 'horizontal';
+  /** e.g. 'in-article' (use with format 'fluid'). */
+  layout?: string;
+  /** Show only on screens at least this wide (px). */
+  minWidth?: number;
+}
+
+export const adsenseSlots: Record<GoogleSlotId, GoogleSlot> = {
+  homeTop: { slot: '' }, // Home: under hero
+  homeMiddle: { slot: '' }, // Home: between tools and "How to use"
+  homeBottom: { slot: '' }, // Home: after guides
+  toolBelow: { slot: '' }, // Tool pages: BELOW the tool box (never beside buttons)
+  toolContent: { slot: '' }, // Tool pages: between explanation and FAQ
+  toolBottom: { slot: '' }, // Tool pages: end of content
+  guideMiddle: { slot: '' }, // Guides: inside the article
+  guideBottom: { slot: '' }, // Guides: end of article
+  sideRail: { slot: '', format: 'vertical', minWidth: 1180 }, // wide screens, beside text content
 };

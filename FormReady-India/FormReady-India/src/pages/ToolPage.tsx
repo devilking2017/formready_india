@@ -1,6 +1,6 @@
 import { Link, Navigate } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
-import AdSlot from '../components/AdSlot';
+import GoogleAd from '../components/GoogleAd';
 import Seo from '../components/Seo';
 import { useLang } from '../i18n';
 import { getTool } from '../content/tools';
@@ -70,7 +70,7 @@ export default function ToolPage({ slug }: { slug: string }) {
         <ToolUi key={tool.slug} slug={tool.slug} />
       </section>
 
-      <div className="ad-gap"><AdSlot id="toolPage" /></div>
+      <div className="ad-gap"><GoogleAd id="toolBelow" /></div>
 
       <div className="with-rail">
       <section className="content-block">
@@ -83,6 +83,7 @@ export default function ToolPage({ slug }: { slug: string }) {
         <h2>{tr('Privacy', 'गोपनीयता')}</h2>
         <p>{tr('Files are handled in memory inside your browser tab and are not saved to local storage or sent to any server. Closing or resetting the tool clears them. We never ask for Aadhaar numbers or passwords.', 'फ़ाइलें आपके ब्राउज़र टैब की मेमोरी में संभाली जाती हैं, लोकल स्टोरेज में सहेजी नहीं जातीं और किसी सर्वर को भेजी नहीं जातीं। टूल बंद या रीसेट करने पर वे हट जाती हैं। हम आधार नंबर या पासवर्ड कभी नहीं माँगते।')}</p>
         <p className="small muted">{tr('FormReady India is an independent utility website and is not affiliated with any government department. Check your own form’s official instructions for required sizes.', 'FormReady India एक स्वतंत्र यूटिलिटी वेबसाइट है और किसी सरकारी विभाग से संबद्ध नहीं है। आवश्यक साइज़ के लिए अपने फॉर्म के आधिकारिक निर्देश देखें।')}</p>
+        <GoogleAd id="toolContent" />
         <h2>{tr('Frequently asked questions', 'अक्सर पूछे जाने वाले प्रश्न')}</h2>
         {tool.faqs.map((f, i) => (
           <details key={i} className="faq"><summary>{t(f.q)}</summary><p>{t(f.a)}</p></details>
@@ -95,8 +96,9 @@ export default function ToolPage({ slug }: { slug: string }) {
         <ul className="inline-links">
           {tool.relatedGuides.map((s) => { const g = guides.find((x) => x.slug === s); return g ? <li key={s}><Link to={`/guides/${s}`}>{t(g.title)}</Link></li> : null; })}
         </ul>
+        <GoogleAd id="toolBottom" />
       </section>
-      <div className="rail"><AdSlot id="sideTall" /><AdSlot id="sideMedium" /></div>
+      <div className="rail"><GoogleAd id="sideRail" /></div>
       </div>
     </div>
   );

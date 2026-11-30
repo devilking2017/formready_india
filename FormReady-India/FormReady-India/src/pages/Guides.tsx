@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
-import AdSlot from '../components/AdSlot';
+import GoogleAd from '../components/GoogleAd';
 import SponsoredLink from '../components/SponsoredLink';
 import Seo from '../components/Seo';
 import { useLang } from '../i18n';
@@ -50,7 +50,7 @@ export function GuidePage() {
       <h1>{t(g.title)}</h1>
       <p className="lead">{t(g.desc)}</p>
       {g.body.slice(0, mid).map((p, i) => <p key={i}>{t(p)}</p>)}
-      <div className="ad-gap"><AdSlot id="blogInContent" /></div>
+      <div className="ad-gap"><GoogleAd id="guideMiddle" /></div>
       {g.body.slice(mid).map((p, i) => <p key={i}>{t(p)}</p>)}
       {mainTool && (
         <p>
@@ -61,10 +61,11 @@ export function GuidePage() {
       <ul className="inline-links">
         {g.related.map((s) => { const r = getTool(s); return r ? <li key={s}><Link to={`/${s}`}>{t(r.name)}</Link></li> : null; })}
       </ul>
+      <GoogleAd id="guideBottom" />
       <SponsoredLink />
       <p className="small muted">{tr('FormReady India is an independent utility website and is not affiliated with any government department. Always follow your form’s official instructions.', 'FormReady India एक स्वतंत्र यूटिलिटी वेबसाइट है और किसी सरकारी विभाग से संबद्ध नहीं है। हमेशा अपने फॉर्म के आधिकारिक निर्देशों का पालन करें।')}</p>
     </article>
-    <div className="rail"><AdSlot id="sideTall" /><AdSlot id="sideMedium" /></div>
+    <div className="rail"><GoogleAd id="sideRail" /></div>
     </div>
     </div>
   );

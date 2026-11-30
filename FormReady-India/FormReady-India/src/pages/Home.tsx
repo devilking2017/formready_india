@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ShieldCheck, Smartphone, Languages, BadgeCheck, Wallet } from 'lucide-react';
-import AdSlot from '../components/AdSlot';
+import GoogleAd from '../components/GoogleAd';
 import SponsoredLink from '../components/SponsoredLink';
 import Seo from '../components/Seo';
 import ToolCard from '../components/ToolCard';
@@ -88,7 +88,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="container"><AdSlot id="homeBanner" /></div>
+      <div className="container"><GoogleAd id="homeTop" /></div>
 
       <section className="container section">
         <h2>{tr('Popular tools', 'लोकप्रिय टूल')}</h2>
@@ -100,7 +100,7 @@ export default function Home() {
         <div className="tool-grid">{tools.map((x) => <ToolCard key={x.slug} tool={x} />)}</div>
       </section>
 
-      <div className="container"><AdSlot id="homeContent" /></div>
+      <div className="container"><GoogleAd id="homeMiddle" /></div>
 
       <section className="container section">
         <h2>{tr('How to use', 'कैसे उपयोग करें')}</h2>
@@ -141,6 +141,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <div className="container"><GoogleAd id="homeBottom" /></div>
     </>
   );
 }
