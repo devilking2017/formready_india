@@ -193,6 +193,6 @@ export const smartlink = {
   /** PASTE your Smartlink URL. Empty = off. */
   url: 'https://araplhn.org/4/ae13eec080c799a98de5ce47cc159da5',
   /** Link text shown to visitors (clearly labelled Sponsored). */
-  textEn: 'Visit Now For You: see a recommended offer',
+  textEn: 'Visit Now: see a recommended offer',
   textHi: 'प्रायोजित: एक सुझाया गया ऑफ़र देखें',
 };
