@@ -1,5 +1,4 @@
 # Security headers for Cloudflare. In this file only lines starting with # are comments.
-# A Content-Security-Policy is intentionally not set: ad networks load third-party scripts.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
