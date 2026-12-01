@@ -3,7 +3,7 @@
 Free online document tools (photo, signature and PDF) for Indian online forms. Hindi + English. Web only.
 All file processing happens **in the visitor's browser**. Nothing is uploaded.
 
-Stack: React 18, TypeScript, Vite, React Router, pdf-lib, PDF.js (pdfjs-dist), Canvas API, lucide-react.
+Stack: React 18, TypeScript, Vite, React Router, pdf-lib, PDF.js (pdfjs-dist), Canvas API, lucide-react..
 
 > **Status of this code:** it was written without being able to run `npm install`, so it has **not been compiled or run in a browser yet**. Run the steps below first and fix any compile message you see before deploying. See "What was and was not tested" at the end.
 
