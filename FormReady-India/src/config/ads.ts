@@ -233,7 +233,7 @@ export const ADSENSE_CLIENT = 'ca-pub-6229580249585372';
 
 /** PASTE your AdSense ad unit slot ID here (digits only), e.g. '1234567890'.
  *  Every place below that has an empty `slot` uses this one. */
-export const ADSENSE_DEFAULT_SLOT = '';
+export const ADSENSE_DEFAULT_SLOT = '6848585462';
 
 export type GoogleSlotId =
   | 'homeTop'
