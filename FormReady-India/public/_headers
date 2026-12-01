@@ -1,7 +1,5 @@
-/* Security headers for Cloudflare Pages.
-   A strict Content-Security-Policy is intentionally NOT set here: ad networks load
-   third-party scripts, and a CSP must be written against the exact domains in your
-   verified Adsterra code. Add one yourself after you have your ad code. */
+# Security headers for Cloudflare. In this file only lines starting with # are comments.
+# A Content-Security-Policy is intentionally not set: ad networks load third-party scripts.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
